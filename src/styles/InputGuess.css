@@ -1,0 +1,19 @@
+.MuiAutocomplete-root {
+
+    .MuiInputAdornment-root p {
+        color: var(--accent);
+        font-size: 22px;
+        font-family: 'Share Tech Mono', 'Shippori Mincho B1', monospace;
+        margin-left: 5px;
+    }
+    
+    .MuiAutocomplete-endAdornment {
+        display: none;
+    }
+    
+}
+
+
+.MuiPaper-root li {
+    transition: all 0.2s ease-in-out;
+}

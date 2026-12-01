@@ -1,0 +1,51 @@
+.banner {
+
+    .nav {
+        background: rgb(11, 17, 32);
+        border-bottom: 2px solid var(--accent);
+        box-shadow: 0 0 18px var(--glow);
+
+        div {
+            max-width: 1120px;
+            margin: 0px auto;
+            padding: 6px 24px;
+            min-height: 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px 24px;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+
+                .titre {
+                    display: flex;
+                    flex-direction: column;
+                    line-height: 1.05;
+
+                    .latin {
+                        font-weight: 700;
+                        font-size: 22px;
+                        letter-spacing: 0.16em;
+                        color: rgb(255, 255, 255);
+                    }
+                    .jap {
+                        font-size: 10px;
+                        letter-spacing: 0.3em;
+                        color: var(--accent2);
+                    }
+                }
+            }
+        }
+    }
+
+    .barre {
+        height: 6px;
+        background: repeating-linear-gradient(-45deg, var(--accent) 0px, var(--accent) 10px, #07090f 10px, #07090f 20px);
+    }
+}
