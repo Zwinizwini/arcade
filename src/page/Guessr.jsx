@@ -62,16 +62,9 @@ const Guessr = () => {
     }, [])
 
     useEffect(() => {
-        console.log(anime)
-    }, [anime])
-
-    useEffect(() => {
         ligne.length === 20 && setFinish(true)
     }, [ligne])
 
-    useEffect(() => {
-        console.log(resume)
-    }, [resume])
 
 
     return (
@@ -81,7 +74,7 @@ const Guessr = () => {
             <div className="crt"></div>
             <motion.div className="quiz" initial={{opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{duration: 1.2}}>
                 <HeadGuessr nbGuess={ligne.length}/>
-                <Reponse finish={finish} nbGuess={ligne.length} anime={anime} setFinish={setFinish} setAnime={setAnime} setLigne={setLigne} setResume={setResume} setI1={setI1} setI2={setI2} setI3={setI3}/>
+                <Reponse finish={finish} nbGuess={ligne.length} anime={anime} setFinish={setFinish} setAnime={setAnime} setLigne={setLigne} setResume={setResume} setI1={setI1} setI2={setI2} setI3={setI3} setIndice={setIndice} setResumeI={setRI}/>
                 <InputGuess setInput={setInput} finish={finish} setIndice={setIndice} setResume={setRI} input={animeListe.find((anime) => anime.id === input)} dejaMis={dejaMis}/>
                 <Indice indice={indice} tentative={ligne.length} animeId={anime.id} indice1={indice1} indice2={indice2} indice3={indice3} setI1={setI1} setI2={setI2} setI3={setI3}/>
                 <Resume resume={resume} resumeInfo={resumeInfo}/>

@@ -3,7 +3,7 @@ import { weight, pickWeighted } from "../page/Guessr"
 import { animeListe } from "../utils/liste"
 import Panel from "./Panel"
 
-const Reponse = ({finish, anime, setFinish, setAnime, setLigne, setResume, nbGuess, setI1, setI2, setI3}) => {
+const Reponse = ({finish, anime, setFinish, setAnime, setLigne, setResume, nbGuess, setI1, setI2, setI3, setIndice, setResumeI}) => {
 
     const [image, setImg] = useState('')
 
@@ -15,6 +15,8 @@ const Reponse = ({finish, anime, setFinish, setAnime, setLigne, setResume, nbGue
         setI1('')
         setI2('')
         setI3('')
+        setIndice(false)
+        setResumeI(false)
         setResume({
             year: {
                 valeur:null,

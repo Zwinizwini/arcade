@@ -1,8 +1,8 @@
 import { useState } from "react"
 import Panel from "./Panel"
-import LoaderPuce from './LoaderPuce'
+import BtnIndice from "./BtnIndice"
 
-const Indice = ({indice, animeId, tentative,  indice1, indice2, indice3, setI1, setI2, setI3}) => {
+const Indice = ({indice, animeId, tentative, indice1, indice2, indice3, setI1, setI2, setI3}) => {
 
     const [perso, setPerso] = useState('')
     const [image, setImage] = useState('')
@@ -53,69 +53,9 @@ const Indice = ({indice, animeId, tentative,  indice1, indice2, indice3, setI1, 
                     <span className="mincho">情報</span>
                 </h2>
                 <div className="liste-indice">
-                    <div className="items">
-                        <div className="lab">Indice 1</div>
-                        {!indice1 ? 
-                            <button onClick={() => {
-                                    setI1(true)
-                                    recupImage()
-                                }} 
-                                className="reveal"
-                                disabled={tentative < 7}
-                            >
-                                <svg data-dc-tpl="124" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect data-dc-tpl="125" x="5" y="11" width="14" height="10" rx="2"></rect><path data-dc-tpl="126" d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-                                {tentative < 7 ? `encore ${7 - tentative} tentatives` : 'révéler'}
-                            </button>: 
-                            <div className="image">
-                                {image === '' ?
-                                    <LoaderPuce/> :
-                                    <img src={image} alt="image de l'anime" />
-                                }
-                            </div>
-                        }
-                    </div>
-                    <div className="items">
-                        <div className="lab">Indice 2</div>
-                        {!indice2 ? 
-                            <button onClick={() => {
-                                setI2(true)
-                                recupPerso()
-                                }} 
-                                className="reveal"
-                                disabled={tentative < 10}
-                            >
-                                <svg data-dc-tpl="124" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect data-dc-tpl="125" x="5" y="11" width="14" height="10" rx="2"></rect><path data-dc-tpl="126" d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-                                {tentative < 10 ? `encore ${10 - tentative} tentatives` : 'révéler'}
-                            </button>: 
-                            <div className="texte">
-                                {perso === '' ? 
-                                    <LoaderPuce /> :
-                                    <p>{perso}</p>
-                                }
-                            </div>
-                        }
-                    </div>
-                    <div className="items">
-                        <div className="lab">Indice 3</div>
-                        {!indice3 ? 
-                            <button onClick={() => {
-                                setI3(true)
-                                recupSynopsis()
-                                }} 
-                                className="reveal"
-                                disabled={tentative < 13}
-                            >
-                            <svg data-dc-tpl="124" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect data-dc-tpl="125" x="5" y="11" width="14" height="10" rx="2"></rect><path data-dc-tpl="126" d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-                            {tentative < 13 ? `encore ${13 - tentative} tentatives` : 'révéler'}
-                            </button>: 
-                            <div className="texte">
-                                {synopsis === '' ? 
-                                    <LoaderPuce/> :
-                                    <p>{synopsis}</p>
-                                }
-                            </div>
-                        }
-                    </div>
+                    <BtnIndice setIindex={setI1} setIcontent={setImage} fonction={recupImage} tentative={tentative} compteur={7} Icontent={image} Iindex={indice1} image={true} index={"1"}/>
+                    <BtnIndice setIindex={setI2} setIcontent={setPerso} fonction={recupPerso} tentative={tentative} compteur={10} Icontent={perso} Iindex={indice2} index={"2"}/>
+                    <BtnIndice setIindex={setI3} setIcontent={setSyno} fonction={recupSynopsis} tentative={tentative} compteur={13} Icontent={synopsis} Iindex={indice3} index={"3"}/>
                 </div>
             </Panel>
     )

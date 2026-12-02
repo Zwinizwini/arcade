@@ -4,7 +4,7 @@ import 'animate.css';
 import Panel from './Panel'
 import { Tooltip, tooltipClasses } from "@mui/material";
 import { tagList } from "../utils/liste";
-import {styled} from "@mui/material";
+import { styled } from "@mui/material";
 
 const Table = ({anime, input, setFinish, ligne, setLigne, setResume, setDM}) => {
 
