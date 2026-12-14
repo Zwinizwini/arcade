@@ -1,8 +1,8 @@
 import { useState } from "react"
-import Panel from "./Panel"
+import Panel from "../utils/Panel"
 import BtnIndice from "./BtnIndice"
 
-const Indice = ({indice, animeId, tentative, indice1, indice2, indice3, setI1, setI2, setI3}) => {
+const Indice = ({indice, animeId, tentative, indice1, indice2, indice3, setI1, setI2, setI3, finish}) => {
 
     const [perso, setPerso] = useState('')
     const [image, setImage] = useState('')
@@ -47,7 +47,7 @@ const Indice = ({indice, animeId, tentative, indice1, indice2, indice3, setI1, s
 
     return (
         indice && 
-            <Panel classe={"indice"} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "14px", background: "linear-gradient(180deg, var(--tint), #0b1120)"}}>
+            <Panel classe={"indice"} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "14px", background: "linear-gradient(180deg, var(--tint), #0b1120)"}} finish={finish}>
                 <h2>
                     Indices
                     <span className="mincho">情報</span>

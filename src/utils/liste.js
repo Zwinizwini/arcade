@@ -2092,6 +2092,21 @@ const tagList = [
 
 ]
 
+const weight = (score, { floor = 4, k = 1, min = 0.1, fallback = 7 } = {}) => {
+    const s = Number.isFinite(Number(score)) ? Number(score) : fallback;
+    return Math.max(Math.pow(s - floor, k), min);
+};
 
+function pickWeighted(items, getWeight) {
+    const weights = items.map(getWeight);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
 
-export {animeListe, tagList}
+    for (let i = 0; i < items.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+}
+
+export {animeListe, tagList, weight, pickWeighted}

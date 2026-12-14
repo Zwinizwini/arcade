@@ -1,12 +1,12 @@
 import { useEffect } from "react"
-import "../styles/Table.css"
+import "../../styles/Table.css"
 import 'animate.css';
-import Panel from './Panel'
+import Panel from '../utils/Panel'
 import { Tooltip, tooltipClasses } from "@mui/material";
-import { tagList } from "../utils/liste";
+import { tagList } from "../../utils/liste";
 import { styled } from "@mui/material";
 
-const Table = ({anime, input, setFinish, ligne, setLigne, setResume, setDM}) => {
+const Table = ({anime, input, setFinish, ligne, setLigne, setResume, setDM, finish}) => {
 
     const BootstrapTooltip = styled(({ className, ...props }) => (
         <Tooltip describeChild {...props} arrow classes={{ popper: className }} />
@@ -97,7 +97,7 @@ const Table = ({anime, input, setFinish, ligne, setLigne, setResume, setDM}) => 
             if (!ligne.find((anime) => anime.input.id === input.id)) {
                 setDM(false)
                 verifReponse()
-                anime.id === input.id && setFinish(true)
+                anime.id === input.id && setFinish({finie: true, trouve: true})
             } else {
                 setDM(true)
             }
@@ -106,7 +106,7 @@ const Table = ({anime, input, setFinish, ligne, setLigne, setResume, setDM}) => 
 
     return (
         ligne.length > 0 &&
-            <Panel classe={"tableau"} styleHudin={{padding: "20px 20px 16px"}}>
+            <Panel classe={"tableau"} styleHudin={{padding: "20px 20px 16px"}} finish={finish}>
                 <div className="tab-container">
                     <table>
                         <thead>

@@ -1,14 +1,14 @@
 import { useState } from "react"
-import { weight, pickWeighted } from "../page/Guessr"
-import { animeListe } from "../utils/liste"
-import Panel from "./Panel"
+import { weight, pickWeighted } from "../../utils/liste.js"
+import { animeListe } from "../../utils/liste.js"
+import Panel from "../utils/Panel.jsx"
 
 const Reponse = ({finish, anime, setFinish, setAnime, setLigne, setResume, nbGuess, setI1, setI2, setI3, setIndice, setResumeI}) => {
 
     const [image, setImg] = useState('')
 
     const nextGuess = () => {
-        setFinish(false)
+        setFinish({finie: false, trouve: false})
         setAnime(pickWeighted(animeListe, (a) => weight(a.score, 4)))
         setLigne([])
         setImg('')
@@ -42,11 +42,11 @@ const Reponse = ({finish, anime, setFinish, setAnime, setLigne, setResume, nbGue
         if (data) setImg(data[0].jpg.image_url)
     }
     
-    finish && getImage()
+    finish.finie && getImage()
     
     return (
-        finish &&
-            <Panel classe={"reponse"} styleHud={{background: "#3dff9a"}} styleHudin={{padding: "24px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "stretch"}}>
+        finish.finie &&
+            <Panel classe={"reponse"} finish={finish} styleHudin={{padding: "24px", display: "flex", flexWrap: "wrap", gap: "28px", alignItems: "stretch"}}>
                 <img src={image} alt="image de cover"/>
                 <div className="reponse-info">
                     <div className="titre">

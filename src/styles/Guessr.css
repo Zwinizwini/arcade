@@ -41,6 +41,11 @@
             text-transform: uppercase; 
             color: var(--accent);
             font-weight: 700;
+            width: max-content;
+            border-right: 3px solid;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: ecriture 3.5s steps(40, end), curseurEcrit 0.75s step-end infinite;
         }
     }
 
@@ -422,6 +427,22 @@
 .secondaire {
     color: rgb(255, 187, 61);
     text-shadow: 0 0 8px rgba(255, 171, 61, 0.4);
+}
+
+@keyframes ecriture {
+    from {
+        width: 0;
+    } to {
+        width: 45%;
+    }
+}
+
+@keyframes curseurEcrit {
+    from, to {
+        border-color: transparent;
+    } 50% {
+        border-color: var(--accent);
+    }
 }
 
 @media screen and (max-width: 800px) {

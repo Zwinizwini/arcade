@@ -1,8 +1,8 @@
 import { useState } from "react"
-import { animeListe } from "../utils/liste"
+import { animeListe } from "../../utils/liste"
 import { Autocomplete, TextField, InputAdornment, createFilterOptions } from "@mui/material"
-import "../styles/InputGuess.css"
-import Panel from "./Panel"
+import "../../styles/InputGuess.css"
+import Panel from "../utils/Panel"
 
 
 const InputGuess = ({setInput, finish, setIndice, setResume, input, dejaMis}) => {
@@ -61,7 +61,7 @@ const InputGuess = ({setInput, finish, setIndice, setResume, input, dejaMis}) =>
 
 
     return (
-        <Panel classe={"inputUser"} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "15px"}}>
+        <Panel classe={"inputUser"} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "15px"}} finish={finish}>
             <label htmlFor="inputAnime" id="labelInput" className="lab">入力 // Quel est l'anime mystère ?</label>
             <div className="div-input">
                 <form action=""
@@ -109,7 +109,7 @@ const InputGuess = ({setInput, finish, setIndice, setResume, input, dejaMis}) =>
                             />
                         )}
                         />                   
-                    <button type="submit" disabled={finish} className="btn-shine"><span>Deviner</span></button>
+                    <button type="submit" disabled={finish.finie} className="btn-shine"><span>Deviner</span></button>
                 </form>
                 <button className="btn-shine alt" onClick={() => setIndice(prev => !prev)}>
                    <span>Indice</span>

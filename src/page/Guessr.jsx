@@ -1,37 +1,20 @@
 import { useEffect, useState } from "react"
-import InputGuess from "../composents/InputGuess"
-import { animeListe } from "../utils/liste"
-import Table from "../composents/Table"
-import Reponse from "../composents/Reponse"
-import Resume from "../composents/Resume"
+import InputGuess from "../composents/Guessr/InputGuess"
+import { animeListe, weight, pickWeighted } from "../utils/liste"
+import Table from "../composents/Guessr/Table"
+import Reponse from "../composents/Guessr/Reponse"
+import Resume from "../composents/Guessr/Resume"
 import "../styles/Guessr.css"
-import HeadGuessr from "../composents/HeadGuessr"
-import Indice from "../composents/Indice"
-import PageTransition from "../composents/PageTransition"
+import HeadGuessr from "../composents/Guessr/HeadGuessr"
+import Indice from "../composents/Guessr/Indice"
+import PageTransition from "../composents/utils/PageTransition"
 import { motion } from "framer-motion"
-
-export const weight = (score, { floor = 4, k = 1, min = 0.1, fallback = 7 } = {}) => {
-    const s = Number.isFinite(Number(score)) ? Number(score) : fallback;
-    return Math.max(Math.pow(s - floor, k), min);
-};
-
-export function pickWeighted(items, getWeight) {
-    const weights = items.map(getWeight);
-    const total = weights.reduce((a, b) => a + b, 0);
-    let r = Math.random() * total;
-
-    for (let i = 0; i < items.length; i++) {
-        r -= weights[i];
-        if (r <= 0) return items[i];
-    }
-    return items[items.length - 1];
-}
 
 const Guessr = () => {
 
     const [input, setInput] = useState(null)
     const [anime, setAnime] = useState({})
-    const [finish, setFinish] = useState(false)
+    const [finish, setFinish] = useState({finie: false, trouve: false})
     const [ligne, setLigne] = useState([])
     const [resume, setResume] = useState({
         year: {
@@ -62,10 +45,12 @@ const Guessr = () => {
     }, [])
 
     useEffect(() => {
-        ligne.length === 20 && setFinish(true)
+        ligne.length === 20 && setFinish({finie:true, trouve: false})
     }, [ligne])
 
-
+    useEffect(() => {
+        console.log(anime)
+    }, [anime])
 
     return (
         <div className="aniguessr">
@@ -76,9 +61,9 @@ const Guessr = () => {
                 <HeadGuessr nbGuess={ligne.length}/>
                 <Reponse finish={finish} nbGuess={ligne.length} anime={anime} setFinish={setFinish} setAnime={setAnime} setLigne={setLigne} setResume={setResume} setI1={setI1} setI2={setI2} setI3={setI3} setIndice={setIndice} setResumeI={setRI}/>
                 <InputGuess setInput={setInput} finish={finish} setIndice={setIndice} setResume={setRI} input={animeListe.find((anime) => anime.id === input)} dejaMis={dejaMis}/>
-                <Indice indice={indice} tentative={ligne.length} animeId={anime.id} indice1={indice1} indice2={indice2} indice3={indice3} setI1={setI1} setI2={setI2} setI3={setI3}/>
-                <Resume resume={resume} resumeInfo={resumeInfo}/>
-                <Table anime={anime} input={animeListe.find((anime) => anime.id === input)} setFinish={setFinish} ligne={ligne} setLigne={setLigne} resume={resume} setResume={setResume} setDM={setDM}/>
+                <Indice indice={indice} tentative={ligne.length} animeId={anime.id} indice1={indice1} indice2={indice2} indice3={indice3} setI1={setI1} setI2={setI2} setI3={setI3} finish={finish}/>
+                <Resume resume={resume} resumeInfo={resumeInfo} finish={finish}/>
+                <Table anime={anime} input={animeListe.find((anime) => anime.id === input)} setFinish={setFinish} finish={finish} ligne={ligne} setLigne={setLigne} resume={resume} setResume={setResume} setDM={setDM}/>
             </motion.div>
         </div>
     )

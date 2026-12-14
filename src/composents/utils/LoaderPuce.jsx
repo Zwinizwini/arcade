@@ -1,4 +1,4 @@
-import '../styles/LoaderPuce.css'
+import '../../styles/LoaderPuce.css'
 
 
 //https://freefrontend.com/css-loaders/

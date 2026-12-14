@@ -1,10 +1,10 @@
-import Panel from "./Panel"
+import Panel from "../utils/Panel"
 import { styled } from "@mui/material";
 import { Tooltip, tooltipClasses } from "@mui/material";
-import { tagList } from "../utils/liste";
+import { tagList } from "../../utils/liste";
 
 
-const Resume = ({resume, resumeInfo}) => {
+const Resume = ({resume, resumeInfo, finish}) => {
 
   const BootstrapTooltip = styled(({ className, ...props }) => (
       <Tooltip describeChild {...props} arrow classes={{ popper: className }} />
@@ -24,7 +24,7 @@ const Resume = ({resume, resumeInfo}) => {
 
   return (
     resumeInfo && 
-      <Panel classe={"resume"} styleHud={{background: "#3dff9a"}} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "14px"}}>
+      <Panel classe={"resume"} finish={finish} styleHudin={{padding: "20px 24px 24px", display: "flex", flexDirection: "column", gap: "14px"}}>
         <h2>Ce que tu as trouvé <span>要約</span></h2>
         <div className="contenu">
           {

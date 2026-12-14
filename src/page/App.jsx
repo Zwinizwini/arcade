@@ -1,6 +1,6 @@
 import '../App.css'
 import { Link } from 'react-router-dom';
-import PageTransition from '../composents/PageTransition';
+import PageTransition from '../composents/utils/PageTransition';
 import { motion } from 'framer-motion';
 
 function App() {
@@ -92,6 +92,7 @@ function App() {
       <motion.div className='jeux' initial={{opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{duration: 1.2}}>
         <div className="liste-jeux">
           <h3 className='lab'>// SYSTÈME EN LIGNE</h3>
+          <Link to={'/image-guess'} className='btn-shine'>Affiche</Link>
           <Link to={'/guess'} className='btn-shine'>Aniguessr</Link>
         </div>
         <div className='radar'>

@@ -1,4 +1,4 @@
-import LoaderPuce from "./LoaderPuce"
+import LoaderPuce from "../utils/LoaderPuce"
 
 
 const BtnIndice = ({setIindex, setIcontent, fonction, tentative, compteur, Icontent, Iindex, image = false, index}) => {
